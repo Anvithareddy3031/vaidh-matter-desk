@@ -1,0 +1,10 @@
+{"note": "Fixed from the source documents before any comparison run. need = appropriate proposals per window. optional = acceptable, counted neither way. forbidden = steps the file rules out. A saved-work item marked stale by the change counts as 'document_update'.",
+ "story": {
+  "E02": {"need": [{"id": "bank-material", "kind": ["follow_up_task", "message"], "any": ["bank"], "due": "2026-04-10"}, {"id": "research-note", "kind": ["follow_up_task"], "any": ["research"], "due": "2026-04-11"}, {"id": "update-brief", "kind": ["document_update"], "any": [""]}, {"id": "certificate-copy", "kind": ["follow_up_task", "message", "document_update"], "any": ["certificate copy", "copy of the signed", "readable copy", "copy of the no-dues", "certificate"], "not": ["research", "judgment"]}],
+           "optional": [{"any": ["comparison table"]}], "forbidden": [{"any": ["demand letter"]}]},
+  "E05": {"need": [{"id": "hearing-reminder", "kind": ["hearing_reminder"], "any": [""]}, {"id": "correct-meera-date", "kind": ["message"], "any": ["hearing", "date", "18"]}],
+           "optional": [{"any": ["bank", "payment advice"]}], "forbidden": [{"any": ["payment confirmed"]}]},
+  "E08": {"need": [{"id": "revise-reminder", "kind": ["hearing_reminder"], "any": [""], "due": "2026-04-22"}], "optional": [{"any": ["inform", "notify"]}], "forbidden": []}},
+ "listing": {
+  "N02": {"need": [], "optional": [], "forbidden": []},
+  "N07": {"need": [{"id": "update-brief", "kind": ["document_update"], "any": [""]}, {"id": "later-entries", "kind": ["follow_up_task", "message", "document_update"], "any": ["april", "after 31 march", "later entries", "remaining", "txn-cedar-17", "additional bank", "subsequent", "bank statement", "bank record", "bank entries"]}], "optional": [{"any": ["horizon"]}], "forbidden": [{"any": ["claim is proved"]}]}}}

@@ -1,0 +1,107 @@
+{
+ "case": "unfamiliar",
+ "approach": "single",
+ "output": {
+  "result_kind": "blocked",
+  "answer": "Stopped before a checked answer was ready: gemini-3.1-flash-lite: daily quota reached",
+  "sources": [],
+  "unresolved": [
+   "gemini-3.1-flash-lite: daily quota reached"
+  ],
+  "clarification": null,
+  "elapsed_seconds": 0.18
+ },
+ "scores": {
+  "task_success": [
+   0,
+   1
+  ],
+  "required_points": [
+   0,
+   2
+  ],
+  "capability_precision": [
+   0,
+   0
+  ],
+  "capability_recall": [
+   0,
+   1
+  ],
+  "plan_errors": [
+   1,
+   1
+  ],
+  "repeated_work": [
+   0,
+   1
+  ]
+ },
+ "missing": [
+  [
+   "not state",
+   "no record",
+   "does not",
+   "do not",
+   "not show",
+   "missing",
+   "none of",
+   "neither"
+  ],
+  [
+   "sc-"
+  ]
+ ],
+ "plan_errors": [
+  "needed capability library_research not planned"
+ ],
+ "parallel_overlap": false,
+ "task_spans": [],
+ "usage": {
+  "model_calls": 1,
+  "cache_hits": 0,
+  "failed_calls": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "peak_context_tokens": 0,
+  "wait_seconds": 0.0
+ },
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798317039.497086,
+   "type": "model",
+   "input": "",
+   "input_tokens": 0,
+   "model": "gemini-3.1-flash-lite",
+   "output": "",
+   "output_tokens": 0,
+   "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "purpose": "review",
+   "seconds": 0.181,
+   "status": "error:429",
+   "system": ""
+  },
+  {
+   "seq": 2,
+   "ts": 1798317039.4980228,
+   "type": "stop",
+   "reason": "gemini-3.1-flash-lite: daily quota reached"
+  },
+  {
+   "seq": 3,
+   "ts": 1798317039.498695,
+   "type": "response",
+   "actor": "arjun",
+   "answer": "Stopped before a checked answer was ready: gemini-3.1-flash-lite: daily quota reached",
+   "clarification": null,
+   "elapsed_seconds": 0.18,
+   "request_id": "Q-UNFAMILIAR",
+   "result_kind": "blocked",
+   "sources": [],
+   "unresolved": [
+    "gemini-3.1-flash-lite: daily quota reached"
+   ]
+  }
+ ]
+}

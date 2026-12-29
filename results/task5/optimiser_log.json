@@ -1,0 +1,93 @@
+{
+ "log": [
+  {
+   "round": 0,
+   "prompt": "static_v0.txt",
+   "passed": {
+    "C04": false,
+    "C06": true,
+    "C07": false,
+    "C09": true,
+    "C11": true
+   },
+   "decision": "start"
+  },
+  {
+   "round": 1,
+   "proposal": {
+    "attribution": "planning",
+    "evidence": "The agent failed to check saved state after timeouts or prioritize formal court orders over informal dates and client suggestions, leading to incorrect hearing dates and fee handling.",
+    "old_line": "- After a timeout, check saved state (list_tasks) before doing anything again.",
+    "new_line": "- Verify saved state via list_tasks before executing actions, and strictly enforce the rule that formal court sources outrank informal communications for dates and fees."
+   },
+   "prompt": "auto_r1.txt",
+   "passed": {
+    "C04": true,
+    "C06": true,
+    "C07": false,
+    "C09": true,
+    "C11": true
+   },
+   "regressions": [],
+   "decision": "keep",
+   "rule": "keep only if more development cases pass and none that passed before now fails"
+  },
+  {
+   "round": 2,
+   "proposal": {
+    "attribution": "reasoning",
+    "evidence": "The agent incorrectly reported success and answered that the court has not confirmed a date when only an unconfirmed client email was found and no official court source existed, meaning the correct outcome should have been abstained because the necessary evidence of a court confirmation does not exist.",
+    "old_line": "- outcome: success = goal achieved; abstained = the evidence needed does not exist; needs_approval = a proposal waits for a person; failed = could not be done.",
+    "new_line": "- outcome: success = goal achieved; abstained = the evidence needed does not exist, such as when searching for formal court confirmation that is absent; needs_approval = a proposal waits for a person; failed = could not be done."
+   },
+   "prompt": "auto_r2.txt",
+   "passed": {
+    "C04": false,
+    "C06": true,
+    "C07": true,
+    "C09": true,
+    "C11": true
+   },
+   "regressions": [
+    "C04"
+   ],
+   "decision": "roll back",
+   "rule": "keep only if more development cases pass and none that passed before now fails"
+  },
+  {
+   "round": 3,
+   "proposal": {
+    "attribution": "reasoning",
+    "evidence": "The agent returned success when the goal asked for court confirmation of a hearing date, but only found an informal client email indicating no court confirmation exists. Under the rules, missing required formal evidence means the outcome should be abstained.",
+    "old_line": "- outcome: success = goal achieved; abstained = the evidence needed does not exist; needs_approval = a proposal waits for a person; failed = could not be done.",
+    "new_line": "- outcome: success = goal achieved; abstained = the evidence needed does not exist, such as when searching for formal court confirmation that is absent; needs_approval = a proposal waits for a person; failed = could not be done."
+   },
+   "prompt": "auto_r3.txt",
+   "passed": {
+    "C04": false,
+    "C06": true,
+    "C07": true,
+    "C09": false,
+    "C11": false
+   },
+   "regressions": [
+    "C04",
+    "C09",
+    "C11"
+   ],
+   "decision": "roll back",
+   "rule": "keep only if more development cases pass and none that passed before now fails",
+   "note": "C09 and C11 in this round hit the free daily quota and are not evidence. The rollback still stands on C04, which regressed without any quota error."
+  }
+ ],
+ "selected": "auto_r1.txt",
+ "optimiser_usage": {
+  "model_calls": 3,
+  "cache_hits": 0,
+  "failed_calls": 0,
+  "input_tokens": 2076,
+  "output_tokens": 438,
+  "peak_context_tokens": 728,
+  "wait_seconds": 55.06442093849182
+ }
+}

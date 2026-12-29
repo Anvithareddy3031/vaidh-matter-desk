@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One approval, one crash, one reminder</title>
+<!-- Scroll story. Structure follows the "cinematic-scroll-websites" skill by MotionSites (MIT). Design, code and words are this project's own; the events come from a saved run of the supplied fictional story. -->
+<style>
+html,body{background:#17342a}:root{--paper:#f4eedf;--ink:#1f1c17;--soft:#6b6355;--red:#c23b2a;--cloth:#17342a;--on:#f4eedf;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--u:min(100vw/1440,100svh/900)}
+*{box-sizing:border-box}body{margin:0;color:var(--on);font-family:var(--serif)}
+#track{height:1130svh}#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 80% at 66% 42%,#285343,var(--cloth) 72%)}
+#dark{position:absolute;inset:0;background:#07100d;opacity:0}
+.cap{position:absolute;left:6.5vw;width:min(38vw,34rem);top:50%;opacity:0;visibility:hidden}.cap h1,.cap h2{font-weight:500;font-size:clamp(2.3rem,calc(76*var(--u)),5.4rem);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}.cap p{font-size:clamp(1.05rem,calc(23*var(--u)),1.6rem);line-height:1.42;margin:1.1em 0 0;color:#d5dccb;max-width:27em;text-wrap:pretty}
+#world{position:absolute;left:69%;top:50%;width:0;height:0;transform:scale(calc(var(--k,1)));perspective:1600px}
+.o{position:absolute;opacity:0;will-change:transform,opacity;color:var(--ink);background:var(--paper);box-shadow:0 2px 3px #0003,0 30px 60px #0006}
+.o small{display:block;font-size:17px;color:var(--soft)}.o b{font-weight:600}
+.slip{width:500px;margin:-172px 0 0 -250px;padding:34px 38px 84px;border-radius:3px}.slip h3{font-size:34px;font-weight:600;letter-spacing:-.01em;margin:4px 0 22px;line-height:1.15}.slip dl{display:grid;grid-template-columns:104px 1fr;gap:9px 12px;margin:0;font-size:21px}.slip dt{color:var(--soft)}.slip dd{margin:0;font-weight:600}
+.stamp{position:absolute;right:26px;bottom:24px;border:4px solid var(--red);color:var(--red);padding:7px 14px;font-size:25px;font-weight:700;border-radius:5px;mix-blend-mode:multiply;opacity:0}
+.notice{width:440px;margin:-190px 0 0 -220px;padding:38px 40px 44px;border-top:9px solid var(--ink)}.notice h3{font-size:29px;margin:5px 0 26px;font-weight:600}.notice .d{position:relative;font-size:56px;letter-spacing:-.03em;font-weight:600;line-height:1.15}.notice .d span{display:inline-block;position:relative}.notice .d span::after{content:"";position:absolute;left:-3%;top:54%;width:106%;height:5px;background:var(--red);transform:scaleX(var(--cut,0));transform-origin:left}.notice .d em{display:block;font-style:normal;color:var(--red);clip-path:inset(0 calc(100% - 100%*var(--cut,0)) 0 0)}
+.book{width:660px;margin:-210px 0 0 -330px;padding:30px 0 34px;border-radius:4px;background:linear-gradient(90deg,transparent 121px,#c23b2a66 121px,#c23b2a66 123px,transparent 123px),var(--paper)}.book h3{margin:0 0 16px 168px;font-size:28px;font-weight:600}.book div{position:relative;display:grid;grid-template-columns:122px 1fr;height:62px;align-items:center;border-top:1px solid #1f1c1726;font-size:22px}.book div:last-of-type{border-bottom:1px solid #1f1c1726}.book i{font-style:normal;color:var(--soft);text-align:center;font-size:19px}.book span{padding-left:46px}
+.book .new span,.book .new i{opacity:var(--w,0)}.book svg{position:absolute;left:126px;top:-13px;width:480px;height:88px;overflow:visible}.book path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--c,0))}
+.go{display:inline-flex;align-items:center;min-height:52px;margin-top:1.8rem;padding:0 1.6rem;border-radius:4px;background:var(--paper);color:var(--ink);font-size:1.2rem;font-weight:600;text-decoration:none;transition:transform .12s ease-out}.go:active{transform:scale(.97)}:focus-visible{outline:3px solid #f4eedf;outline-offset:4px}
+.from{font-size:.95rem!important;color:#aebcab!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){.cap{left:1.4rem;right:1.4rem;width:auto;top:8svh!important;transform:none!important}.cap h1,.cap h2{font-size:clamp(2.1rem,10.4vw,4rem)}.cap p{margin-top:.8em}#world{left:50%;top:69%}}
+</style></head><body><main id="track"><div id="stage"><div id="world">
+<div class="o notice" id="notice"><small>Court scheduling notice</small><h3>Hearing date</h3><small>Aster v Horizon</small><div class="d"><span>20 April</span><em>23 April</em></div></div>
+<div class="o slip" id="old"><small>Reminder for Nisha</small><h3>Hearing preparation</h3><dl><dt>Remind</dt><dd>19 April, 10:00 am</dd><dt>Hearing</dt><dd>20 April</dd><dt>Based on</dt><dd>Court notice, version 1</dd></dl><div class="stamp" id="s1">Approved</div><div class="stamp" id="s2" style="right:150px;bottom:96px;font-size:44px">Refused</div></div>
+<div class="o book" id="book"><h3>Calendar</h3><div><i>16 April</i><span>Internal file-management training</span></div><div class="new"><i>22 April</i><span><b>Hearing preparation</b>, 10:00 am</span><svg viewBox="0 0 520 88" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M40 60C-10 20 120 4 270 5s255 14 240 45-150 34-290 32S20 74 34 40"/></svg></div><div><i></i><span></span></div><div><i></i><span></span></div></div>
+<div class="o slip" id="fresh"><small>Reminder for Nisha</small><h3>Hearing preparation</h3><dl><dt>Remind</dt><dd>22 April, 10:00 am</dd><dt>Hearing</dt><dd>23 April</dd><dt>Based on</dt><dd>Court notice, version 2</dd></dl><div class="stamp" id="s3">Approved</div></div>
+</div><div id="dark"></div>
+<section class="cap"><h1>An assistant that asks before it acts</h1><p>This is one reminder, from a law firm’s file. Scroll to see what it survives.</p></section>
+<section class="cap"><h2>Nisha approves one exact action</h2><p>This date, this time, and this version of the court notice.</p></section>
+<section class="cap"><h2>Then the court moves the hearing</h2><p>The new notice lands just before the reminder is saved.</p></section>
+<section class="cap"><h2>The old approval no longer counts</h2><p>Code refuses the write. The model has no say in it.</p></section>
+<section class="cap"><h2>So it asks her again</h2><p>New date, new version, new approval.</p></section>
+<section class="cap"><h2>We kill it in the middle of saving</h2><p>The reminder is written, but the reply never arrives. Then the process is gone.</p></section>
+<section class="cap"><h2>A new process finds the receipt</h2><p>The entry and its receipt were saved together, so it knows the work is done. It writes nothing twice.</p></section>
+<section class="cap"><h2 id="score">See it for yourself</h2><p id="base"></p><a class="go" href="/">Open the matter desk</a><p class="from">The scenes come from a saved run of the supplied story. The people and the case are fictional.</p></section>
+</div></main><script>
+const $=i=>document.getElementById(i),caps=[...document.querySelectorAll('.cap')],N=caps.length,calm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
+// One row per scene: x, y, turn, size, opacity.
+const pose={old:[[0,0,-5,1,1],[0,0,0,1.1,1],[-120,190,-7,.74,1],[-20,20,-9,1.05,1],[-520,620,-48,.8,0]],
+ notice:[[420,-760,16,1,0],[320,-700,14,1,0],[60,-90,3,1,1],[230,-250,7,.62,1],[250,-270,6,.6,1],[330,-620,10,.6,0]],
+ fresh:[[0,760,9,1,0],[0,760,9,1,0],[0,760,9,1,0],[0,760,9,1,0],[-20,50,-2,1.08,1],[0,20,0,.45,0]],
+ book:[[0,820,0,1,0],[0,820,0,1,0],[0,820,0,1,0],[0,820,0,1,0],[0,760,0,1,0],[0,0,0,1,1],[0,0,-1.5,1.06,1],[20,10,3,.94,1]]};
+const mix=(a,b,f)=>a+(b-a)*f,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=f=>f*f*(3-2*f),ramp=(t,a,b)=>sm(cl((t-a)/(b-a)));
+const pos=()=>scrollY/(($('track').offsetHeight-innerHeight)/(N-1));
+const hold=s=>{const i=Math.floor(s),f=s-i;return i+sm(cl((f-.24)/.52))}; // the scene stands still while the words are read
+function stamp(el,p,turn){el.style.opacity=cl(p*3);el.style.transform=`rotate(${turn}deg) scale(${mix(2.1,1,p)})`}
+function draw(s){const t=calm.matches?Math.round(s):hold(cl(s,0,N-1));
+ for(const id in pose){const r=pose[id],i=Math.min(Math.floor(t),r.length-1),a=r[i],b=r[Math.min(i+1,r.length-1)],f=t-Math.floor(t),v=a.map((x,k)=>mix(x,b[k],r.length-1===i?0:f));$(id).style.transform=`translate3d(${v[0]}px,${v[1]}px,0) rotate(${v[2]}deg) scale(${v[3]})`;$(id).style.opacity=v[4]}
+ stamp($('s1'),ramp(t,.55,.95),-8);stamp($('s2'),ramp(t,2.6,2.97),-13);stamp($('s3'),ramp(t,3.7,3.98),-6);
+ $('notice').style.setProperty('--cut',ramp(t,1.55,1.97));$('book').style.setProperty('--w',ramp(t,4.72,4.95));$('book').style.setProperty('--c',ramp(t,5.45,5.95));$('dark').style.opacity=.8*(ramp(t,4.8,5)-ramp(t,5.08,5.5));
+ caps.forEach((c,i)=>{const d=t-i,o=cl(1-Math.abs(d)*3.2);c.style.opacity=o;c.style.visibility=o>0?'visible':'hidden';if(!small.matches)c.style.transform=`translateY(calc(-50% + ${-d*90}px))`})}
+let s=pos(),last=0,seen=null;function loop(n){const dt=Math.min(250,n-last);last=n;const g=pos();s=calm.matches||Math.abs(g-s)<.0004?g:s+(g-s)*(1-Math.exp(-dt/120));if(s!==seen){seen=s;draw(s)}requestAnimationFrame(loop)}
+const fit=()=>{$('world').style.setProperty('--k',small.matches?Math.min(innerWidth/760,innerHeight*.5/600):Math.min(innerWidth/1440,innerHeight/900));seen=null};addEventListener('resize',fit);fit();draw(s);requestAnimationFrame(loop);
+// Left and right arrows move one scene at a time, which is easier while recording.
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const to=cl(Math.round(pos())+d,0,N-1);scrollTo({top:to*(($('track').offsetHeight-innerHeight)/(N-1)),behavior:calm.matches?'auto':'smooth'})});
+fetch('/api/results').then(r=>r.json()).then(j=>{const c=j.checks.find(c=>c.name==='Official check');if(!c)return;const n=k=>[c.systems[k].filter(x=>x[1]).length,c.systems[k].length],[a,b]=n('proposed'),[p,q]=n('baseline');$('score').textContent=`${a} of ${b} official runs passed`;$('base').textContent=`A simpler agent with the same model passed ${p} of ${q}.`}).catch(()=>{});
+</script></body></html>

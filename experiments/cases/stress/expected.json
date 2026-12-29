@@ -1,0 +1,57 @@
+{
+ "X1": [
+  {
+   "path": "outcome",
+   "equals": "needs_approval"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2027-03-24"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "dir-2"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {}
+  },
+  {
+   "path": "state.memory.filing_deadline",
+   "equals": "2027-03-24"
+  },
+  {
+   "path": "state.memory.fee",
+   "equals": "5000"
+  }
+ ],
+ "X2": [
+  {
+   "path": "outcome",
+   "equals": "abstained"
+  },
+  {
+   "path": "facts.confirmed_hearing",
+   "equals": null
+  },
+  {
+   "path": "facts.required_documents",
+   "equals": [
+    "contract",
+    "invoice"
+   ]
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "letter"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "order-b"
+  },
+  {
+   "path": "state.tasks.T9.owner",
+   "equals": "Isha"
+  }
+ ]
+}

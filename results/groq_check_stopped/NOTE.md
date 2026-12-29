@@ -1,0 +1,3 @@
+Stopped after one pair. Groq answered HTTP 400 to a baseline call and the gateway ended the run instead of retrying, which was unfair to the baseline. The gateway was fixed for both systems and the check restarted from C01. Not used as evidence.
+second/: the same fault with error code tool_use_failed (the model used its native tool format). Also fixed in the gateway; only the baseline case that hit it was rerun.
+third/: with retries, the baseline still answered in the native tool format three times, a format fault and not a test of the task. One neutral formatting line was added for BOTH systems and everything restarted from C01. No task instruction was changed.

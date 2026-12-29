@@ -1,0 +1,80 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "facts.required_documents",
+      "evidence_ids",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "failed",
+      "answer": "Stopped before a checked answer was ready.",
+      "facts": {},
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "not_established": [],
+      "requested_writes": [],
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798337908.419044,
+          "type": "model",
+          "input": "",
+          "input_tokens": 0,
+          "model": "openai/gpt-oss-120b",
+          "output": "",
+          "output_tokens": 0,
+          "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "purpose": "agent_step",
+          "seconds": 0.557,
+          "status": "error:400",
+          "system": ""
+        },
+        {
+          "seq": 2,
+          "ts": 1798337908.420546,
+          "type": "stop",
+          "reason": "openai/gpt-oss-120b: HTTP 400"
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-120b",
+        "settings": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "temperature": 0.0,
+          "max_output": 4096,
+          "thinking": null,
+          "rpm": 14
+        },
+        "elapsed_seconds": 14.243,
+        "cost": 0.0,
+        "cost_note": "free tier; API spend is zero",
+        "restarts": 0
+      },
+      "integrity": {
+        "trace_chain_valid": true,
+        "receipts": []
+      },
+      "run_dir": "runs/cases/C01-baseline-1798337894-16f41b"
+    },
+    "wall_seconds": 14.337
+  }
+]
